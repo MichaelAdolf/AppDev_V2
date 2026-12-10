@@ -1,11 +1,52 @@
-PS D:\Users\Michael\Dokumente\16_AppDev\jarvis_app>flutter analyze
+PS D:\Users\Michael\Dokumente\16_AppDev\jarvis_app>flutter pub get
+Resolving dependencies... (6.9s)
+Downloading packages... (2.0s)
+  clock 1.1.2 (1.1.3 available)
+  code_assets 1.2.1 (2.2.0 available)
+  crypto 3.0.7 (3.0.8 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dbus 0.7.14 (0.8.1 available)
+  hooks 2.0.2 (2.2.0 available)
+  jni 1.0.0 (1.2.1 available)
+  jni_flutter 1.0.1 (1.1.0 available)
+  matcher 0.12.19 (0.12.20 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.0 (1.19.0 available)
+  objective_c 9.4.1 (9.6.4 available)
+  package_config 2.2.0 (3.0.0 available)
+  package_info_plus 10.2.0 (10.2.2 available)
+  petitparser 7.0.2 (7.3.0 available)
+  platform 3.1.6 (3.2.0 available)
+  pub_semver 2.2.0 (2.2.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  screen_brightness 2.1.11 (2.1.12 available)
+  screen_brightness_android 2.1.6 (2.1.7 available)
+  screen_brightness_ios 2.1.4 (2.1.5 available)
+  speech_to_text 7.4.0 (7.5.0 available)
+  speech_to_text_platform_interface 2.4.0 (2.5.0 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  synchronized 3.4.1+1 (3.6.1+2 available)
+  test_api 0.7.11 (0.7.16 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_math 2.2.0 (2.4.4 available)
+  vm_service 15.2.0 (15.4.0 available)
+  wakelock_plus 1.6.1 (1.8.2 available)
+  wakelock_plus_platform_interface 1.5.1 (1.7.0 available)
+  web 1.1.1 (1.1.2 available)
+  win32 6.3.0 (6.4.0 available)
+  xml 6.6.1 (7.2.0 available)
+  yaml 3.1.3 (3.1.4 available)
+Got dependencies!
+35 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+PS D:\Users\Michael\Dokumente\16_AppDev\jarvis_app> flutter analyze
 Analyzing jarvis_app...                                                 
 
    info - Statements in a for should be enclosed in a block. Try wrapping the statement in a block -
           lib\features\jarvis\widgets\hud_overlay.dart:6:145 - curly_braces_in_flow_control_structures
-   info - Don't invoke 'print' in production code. Try using a logging framework - lib\main.dart:43:7 - avoid_print
-   info - Don't invoke 'print' in production code. Try using a logging framework - lib\main.dart:61:9 - avoid_print
-   info - Don't invoke 'print' in production code. Try using a logging framework - lib\main.dart:67:9 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\main.dart:44:7 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\main.dart:66:9 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\main.dart:72:9 - avoid_print
   error - Target of URI doesn't exist: 'package:flutter_tts/flutter_tts.dart'. Try creating the file referenced by the URI, or
          try using a URI for a file that does exist - lib\services\audio_service.dart:2:8 - uri_does_not_exist
   error - Target of URI doesn't exist: 'package:just_audio/just_audio.dart'. Try creating the file referenced by the URI, or
@@ -28,8 +69,6 @@ Analyzing jarvis_app...
   error - The method 'ScreenBrightness' isn't defined for the type 'DeviceWakeService'. Try correcting the name to the name of
          an existing method, or defining a method named 'ScreenBrightness' - lib\services\device_wake_service.dart:8:13 -
          undefined_method
-   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block -
-          lib\services\jarvis_external_trigger_service.dart:63:56 - curly_braces_in_flow_control_structures
   error - Target of URI doesn't exist: 'package:flutter_tts/flutter_tts.dart'. Try creating the file referenced by the URI, or
          try using a URI for a file that does exist - lib\services\thinking_feedback_service.dart:5:8 - uri_does_not_exist
   error - Target of URI doesn't exist: 'package:just_audio/just_audio.dart'. Try creating the file referenced by the URI, or
@@ -101,320 +140,4 @@ Analyzing jarvis_app...
   error - The name 'MyApp' isn't a class. Try correcting the name to match an existing class - test\widget_test.dart:16:35 -
          creation_with_non_type
 
-48 issues found. (ran in 6.8s)
-
-PS D:\Users\Michael\Dokumente\16_AppDev\jarvis_app> flutter run    
-Launching lib\main.dart on 25028RN03Y in debug mode...
-WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): flutter_tts, speech_to_text, wakelock_plus
-Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
-
-Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
-If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
-an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
-
-If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
-Running Gradle task 'assembleDebug'...                             30,3s
-√ Built build\app\outputs\flutter-apk\app-debug.apk
-Installing build\app\outputs\flutter-apk\app-debug.apk...          12,6s
-I/FlutterActivityAndFragmentDelegate(19424): If you are attempting to set --enable-dart-profiling via Intent extras to launch a Flutter component outside of using the Flutter CLI, note that support for setting engine flags on Android via Intent will soon be dropped; see https://github.com/flutter/flutter/issues/180686 for more information on this breaking change. To migrate, set --enable-dart-profiling or any other flags specified via Intent extras on the command line instead or see https://github.com/flutter/flutter/blob/main/docs/engine/Flutter-Android-Engine-Flags.md for alternative methods.
-D/FlutterJNI(19424): Beginning load of flutter...
-D/FlutterJNI(19424): flutter (null) was loaded normally!
-I/flutter (19424): [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(62)] Using the Impeller rendering backend (Vulkan).
-D/FlutterRenderer(19424): Width is zero. 0,0
-I/TextToSpeech(19424): Setting up the connection to TTS engine...
-Syncing files to device 25028RN03Y...                              221ms
-
-Flutter run key commands.
-r Hot reload. 
-R Hot restart.
-h List all available interactive commands.
-d Detach (terminate "flutter run" but leave application running).
-c Clear the screen
-q Quit (terminate the application on the device).
-
-A Dart VM Service on 25028RN03Y is available at: http://127.0.0.1:50939/RuZbC2PT7Dk=/
-The Flutter DevTools debugger and profiler on 25028RN03Y is available at:
-http://127.0.0.1:50939/RuZbC2PT7Dk=/devtools/?uri=ws://127.0.0.1:50939/RuZbC2PT7Dk=/ws
-I/flutter (19424): [JARVIS WS] Connected
-I/Choreographer(19424): Skipped 405 frames!  The application may be doing too much work on its main thread.
-I/mple.jarvis_app(19424): Compiler allocated 4986KB to compile void android.view.ViewRootImpl.performTraversals()
-D/FlutterRenderer(19424): Width is zero. 0,0
-I/mple.jarvis_app(19424): hook_module_init libgui_unisoc_utils.so over, map size:3, library handle:0xc3dcb76614e55ce9
-I/UnisocBufferQueueHelper(19424): Unisoc-Graphics: UnisocBufferQueueHelper create, this:0xb4000073ea486900, size:88
-I/mple.jarvis_app(19424): createUnisocBufferQueueHelperFactory success, get instance 0xb4000073ea486900
-I/mple.jarvis_app(19424): Unisoc-Graphics: UnisocFrameRecord create, this:0xb400007392650dc0, size:296, enable:0
-I/mple.jarvis_app(19424): createUnisocFrameRecordFactory success, get instance 0xb400007392650dc0
-D/FlutterJNI(19424): Sending viewport metrics to the engine.
-W/libc    (19424): Access denied finding property "persist.vendor.gpu.fbc"
-I/mali_gralloc(19424): Unisoc: get compress property: persist.vendor.gpu.fbc (1)
-E/mali_gralloc(19424): Requested R8 format is not supported with this allocator. R8 format is only supported with the AIDL allocator
-E/mali_gralloc(19424): ERROR: Unrecognized and/or unsupported format R8 and usage TEXTURE + RENDER + HWC
-E/mali_gralloc(19424): ERROR: Unrecognized and/or unsupported format RGBA_10101010 and usage TEXTURE + RENDER + HWC
-E/mali_gralloc(19424): Requested R8 format is not supported with this allocator. R8 format is only supported with the AIDL allocator
-E/mali_gralloc(19424): ERROR: Unrecognized and/or unsupported format R8 and usage TEXTURE + RENDER + HWC
-E/mali_gralloc(19424): ERROR: Unrecognized and/or unsupported format RGBA_10101010 and usage TEXTURE + RENDER + HWC
-D/mali_gralloc(19424): register: id=238000001c3, handle=0xb4000073f0f06160, importpid=19424
-W/libc    (19424): Access denied finding property "persist.vendor.gpu.ionmemtrack"
-I/mali_gralloc(19424): initIonKernelMemtrack open devices:/dev/systemheap success, fd:212
-D/mali_gralloc(19424): register: id=238000001c3, handle=0xb4000073f0f064e0, importpid=19424
-D/mali_gralloc(19424): unregister: id=238000001c3, handle=0xb4000073f0f064e0, base=0x0, importpid=19424, clone_count=1
-D/mali_gralloc(19424): register: id=238000001c4, handle=0xb4000073f0f064e0, importpid=19424
-D/mali_gralloc(19424): register: id=238000001c4, handle=0xb4000073f0f065c0, importpid=19424
-D/mali_gralloc(19424): unregister: id=238000001c4, handle=0xb4000073f0f065c0, base=0x0, importpid=19424, clone_count=1
-D/mali_gralloc(19424): register: id=238000001c5, handle=0xb4000073f0f065c0, importpid=19424
-D/mali_gralloc(19424): register: id=238000001c5, handle=0xb4000073f0f066a0, importpid=19424
-D/mali_gralloc(19424): unregister: id=238000001c5, handle=0xb4000073f0f066a0, base=0x0, importpid=19424, clone_count=1
-D/mali_gralloc(19424): register: id=238000001c6, handle=0xb4000073f0f066a0, importpid=19424
-D/mali_gralloc(19424): register: id=238000001c6, handle=0xb4000073f0f06780, importpid=19424
-D/mali_gralloc(19424): unregister: id=238000001c6, handle=0xb4000073f0f06780, base=0x0, importpid=19424, clone_count=1
-D/mali_gralloc(19424): register: id=238000001c7, handle=0xb4000073f0f06780, importpid=19424
-D/mali_gralloc(19424): register: id=238000001c7, handle=0xb4000073f0f06860, importpid=19424
-D/mali_gralloc(19424): unregister: id=238000001c7, handle=0xb4000073f0f06860, base=0x0, importpid=19424, clone_count=1
-D/JARVIS_WS(19424): Verbinde mit ws://192.168.178.47:1880/endpoint/ws/jarvis-router
-D/JARVIS_WAKEWORD(19424): RECORD_AUDIO Permission fehlt
-D/JARVIS_WS(19424): WebSocket verbunden
-D/JARVIS_SERVICE(19424): Foreground Service läuft
-W/mple.jarvis_app(19424): userfaultfd: MOVE ioctl seems unsupported: Try again
-I/mple.jarvis_app(19424): Background concurrent mark compact GC freed 8080KB AllocSpace bytes, 4(76KB) LOS objects, 49% free, 2562KB/5124KB, paused 486us,11.711ms total 73.787ms
-W/mple.jarvis_app(19424): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~TjXdEH3q9HRks-4X8bWE_Q==/com.google.android.tts-hn2Kxt4MFfW76q6IG4Zmhg==/base.apk' with 1 weak references
-W/mple.jarvis_app(19424): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~TjXdEH3q9HRks-4X8bWE_Q==/com.google.android.tts-hn2Kxt4MFfW76q6IG4Zmhg==/split_config.arm64_v8a.apk' with 1 weak references
-W/mple.jarvis_app(19424): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~TjXdEH3q9HRks-4X8bWE_Q==/com.google.android.tts-hn2Kxt4MFfW76q6IG4Zmhg==/split_config.de.apk' with 1 weak references
-W/mple.jarvis_app(19424): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~TjXdEH3q9HRks-4X8bWE_Q==/com.google.android.tts-hn2Kxt4MFfW76q6IG4Zmhg==/split_config.xhdpi.apk' with 1 weak references
-I/Choreographer(19424): Skipped 157 frames!  The application may be doing too much work on its main thread.
-D/mali_gralloc(19424): register: id=238000001c8, handle=0xb4000073edb82740, importpid=19424
-I/flutter (19424): [JARVIS] Lifecycle: AppLifecycleState.inactive
-I/HWUI    (19424): Davey! duration=2736ms; Flags=1, FrameTimelineVsyncId=218558, IntendedVsync=1964038492034, Vsync=1966656134979, InputEventId=0, HandleInputStart=1966671211361, AnimationStart=1966671216130, PerformTraversalsStart=1966671219169, DrawStart=1966680131092, FrameDeadline=1964055158701, FrameInterval=1966670529130, FrameStartTime=16672885, SyncQueued=1966688214861, SyncStart=1966688320899, IssueDrawCommandsStart=1966690010745, SwapBuffers=1966774181861, FrameCompleted=1966775332438, DequeueBufferDuration=5235385, QueueBufferDuration=801192, GpuCompleted=1966775332438, SwapBuffersCompleted=1966775155745, DisplayPresentTime=8449162354996705125, CommandSubmissionCompleted=1966774181861, 
-D/FlutterJNI(19424): Sending viewport metrics to the engine.
-D/ProfileInstaller(19424): Installing profile for com.example.jarvis_app
-I/flutter (19424): [VOICE] Initialisierung: available=true
-I/flutter (19424): [JARVIS] Lifecycle: AppLifecycleState.resumed
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-I/flutter (19424): [SPEECH OUTPUT] Modus geändert: nodeRedAudio
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/ActivityThread(19424): Package [com.android.chrome] reported as REPLACED, but missing application info. Assuming REMOVED.
-D/ActivityThread(19424): Package [com.android.chrome] reported as REPLACED, but missing application info. Assuming REMOVED.
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/JARVIS_WS(19424): WebSocket Fehler: null
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WS(19424): Verbinde mit ws://192.168.178.47:1880/endpoint/ws/jarvis-router
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-I/flutter (19424): [JARVIS WS] Connected
-D/JARVIS_WS(19424): WebSocket verbunden
-D/JARVIS_WAKEWORD(19424): Sprache erkannt
-D/JARVIS_WAKEWORD(19424): Sprachende
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/ActivityThread(19424): Package [com.google.android.inputmethod.latin] reported as REPLACED, but missing application info. Assuming REMOVED.
-D/ActivityThread(19424): Package [com.google.android.inputmethod.latin] reported as REPLACED, but missing application info. Assuming REMOVED.
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-I/mple.jarvis_app(19424): NativeAlloc concurrent mark compact GC freed 2166KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2734KB/5468KB, paused 615us,13.160ms total 135.094ms
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/JARVIS_WAKEWORD(19424): Sprache erkannt
-D/JARVIS_WAKEWORD(19424): Sprachende
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Sprache erkannt
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/ActivityThread(19424): Package [com.google.android.calendar] reported as REPLACED, but missing application info. Assuming REMOVED.
-D/ActivityThread(19424): Package [com.google.android.calendar] reported as REPLACED, but missing application info. Assuming REMOVED.
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/JARVIS_WAKEWORD(19424): Fehler: 2
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/ActivityThread(19424): Package [com.google.android.apps.nbu.files] reported as REPLACED, but missing application info. Assuming REMOVED.
-D/ActivityThread(19424): Package [com.google.android.apps.nbu.files] reported as REPLACED, but missing application info. Assuming REMOVED.
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/JARVIS_WAKEWORD(19424): Sprache erkannt
-D/JARVIS_WAKEWORD(19424): Sprachende
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Sprache erkannt
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/JARVIS_WAKEWORD(19424): Sprache erkannt
-D/JARVIS_WAKEWORD(19424): Sprachende
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/JARVIS_WAKEWORD(19424): Sprache erkannt
-D/JARVIS_WAKEWORD(19424): Sprachende
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Fehler: 7
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/JARVIS_WAKEWORD(19424): Fehler: 2
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Listening gestartet
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-W/AidlConversionCppNdk(19424): aidl2legacy_AudioChannelLayout_audio_channel_mask_t: no legacy output audio_channel_mask_t found for AudioChannelLayout{layoutMask: 16}
-D/JARVIS_WAKEWORD(19424): Bereit für Wakeword
-D/JARVIS_WAKEWORD(19424): Sprache erkannt
-
+47 issues found. (ran in 8.1s)
