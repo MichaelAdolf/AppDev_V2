@@ -25,6 +25,7 @@ import okhttp3.WebSocket
 import okhttp3.WebSocketListener 
 import java.util.concurrent.TimeUnit
 import java.util.Locale
+import org.json.JSONObject
 
 class JarvisForegroundService : Service() {
 
@@ -267,13 +268,17 @@ private fun handleNodeRedEvent(
         "Node-RED Event wird verarbeitet"
     )
 
+    val isMorning = try {
+        JSONObject(payload).optString("type") == "morning_briefing_ready"
+    } catch (e: Exception) { false }
+    if (isMorning) {
+        Log.d("JARVIS_EVENT", "Morning Briefing an offene Flutter-App")
+        MainActivity.sendEventToFlutter(payload)
+        return
+    }
     wakeDeviceBriefly()
-
-    Log.d("JARVIS_EVENT", "Activity wird über Bridge geöffnet")
-    MainActivity.openAndDeliverEvent(
-        this,
-        payload
-    )
+    Log.d("JARVIS_EVENT", "Activity wird ueber Bridge geoeffnet")
+    MainActivity.openAndDeliverEvent(this, payload)
 }
 
 
