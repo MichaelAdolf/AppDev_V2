@@ -1,72 +1,24 @@
-from datetime import datetime
+streamlit.errors.StreamlitAPIException: st.session_state.individual_training_symbol cannot be modified after the widget with key individual_training_symbol is instantiated.
+Traceback:
 
-from refresh_dashboard_data import main as refresh_dashboard
-from refresh_chart_data import main as refresh_charts
-from refresh_indicator_chart_data import main as refresh_indicators
-from refresh_fundamental_data import main as refresh_fundamentals
-from refresh_historical_setups import main as refresh_historical
-from refresh_historical_opportunities import main as refresh_historical_opportunities
-
-
-def _run_step(step_number: int, step_count: int, title: str, refresh_function):
-    print(f"\n[{step_number}/{step_count}] {title}")
-    print("---------------------------------")
-    refresh_function()
-    print(f"[OK] {title}")
-
-
-def main():
-    started_at = datetime.now()
-    steps = [
-        (
-            "Refresh Dashboard Analysen",
-            refresh_dashboard,
-        ),
-        (
-            "Refresh Chart Daten (5 Jahre)",
-            refresh_charts,
-        ),
-        (
-            "Refresh Indikator-Chart-Daten",
-            refresh_indicators,
-        ),
-        (
-            "Refresh Fundamentaldaten",
-            refresh_fundamentals,
-        ),
-        (
-            "Refresh Historical Setups und BUY-Perioden",
-            refresh_historical,
-        ),
-        (
-            "Refresh Historical Opportunity Replay",
-            refresh_historical_opportunities,
-        ),
-    ]
-
-    print("\n=================================")
-    print(" STOCKMIND FULL REFRESH START")
-    print("=================================")
-    print(f"Start: {started_at.isoformat(timespec='seconds')}")
-
-    for step_number, (title, refresh_function) in enumerate(steps, start=1):
-        _run_step(
-            step_number=step_number,
-            step_count=len(steps),
-            title=title,
-            refresh_function=refresh_function,
-        )
-
-    finished_at = datetime.now()
-    duration = finished_at - started_at
-
-    print("\n=================================")
-    print(" STOCKMIND FULL REFRESH DONE")
-    print("=================================")
-    print(f"Ende: {finished_at.isoformat(timespec='seconds')}")
-    print(f"Dauer: {duration}")
-    print("=================================\n")
-
-
-if __name__ == "__main__":
-    main()
+File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\ui\streamlit_app.py", line 112, in <module>
+    render_entry_strategy()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\ui\components\strategy_center_view.py", line 9, in render_entry
+    render_entry_research()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\ui\components\entry_strategy_research_view.py", line 24, in render
+    st.session_state['individual_training_result']=result;st.session_state['individual_training_symbol']=labels[label];st.session_state['confirm_individual_proposal']=False
+                                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 596, in wrapped_func
+    result = non_optional_func(*args, **kwargs)
+File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\.venv\Lib\site-packages\streamlit\runtime\state\session_state_proxy.py", line 114, in __setitem__
+    get_session_state()[key] = value
+    ~~~~~~~~~~~~~~~~~~~^^^^^
+File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\.venv\Lib\site-packages\streamlit\runtime\state\safe_session_state.py", line 109, in __setitem__
+    self._state[key] = value
+    ~~~~~~~~~~~^^^^^
+File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\.venv\Lib\site-packages\streamlit\runtime\state\session_state.py", line 800, in __setitem__
+    raise StreamlitAPIException(
+    ...<2 lines>...
+    )
