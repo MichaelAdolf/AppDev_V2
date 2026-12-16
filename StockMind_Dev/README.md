@@ -1,24 +1,29 @@
-streamlit.errors.StreamlitAPIException: st.session_state.individual_training_symbol cannot be modified after the widget with key individual_training_symbol is instantiated.
+TypeError: StockDetailDashboardResult.__init__() missing 15 required positional arguments: 'period_statistics', 'active_period_phase', 'profile_consensus', 'profile_buy_count', 'score_components', 'previous_score', 'score_change', 'previous_signal', 'previous_confidence', 'confidence_change', 'previous_risk', 'calibration', 'fundamental', 'analyst_target_difference_pct', and 'data_status'
 Traceback:
 
-File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\ui\streamlit_app.py", line 112, in <module>
-    render_entry_strategy()
-    ~~~~~~~~~~~~~~~~~~~~~^^
-File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\ui\components\strategy_center_view.py", line 9, in render_entry
-    render_entry_research()
-    ~~~~~~~~~~~~~~~~~~~~~^^
-File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\ui\components\entry_strategy_research_view.py", line 24, in render
-    st.session_state['individual_training_result']=result;st.session_state['individual_training_symbol']=labels[label];st.session_state['confirm_individual_proposal']=False
-                                                          ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\.venv\Lib\site-packages\streamlit\runtime\metrics_util.py", line 596, in wrapped_func
-    result = non_optional_func(*args, **kwargs)
-File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\.venv\Lib\site-packages\streamlit\runtime\state\session_state_proxy.py", line 114, in __setitem__
-    get_session_state()[key] = value
-    ~~~~~~~~~~~~~~~~~~~^^^^^
-File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\.venv\Lib\site-packages\streamlit\runtime\state\safe_session_state.py", line 109, in __setitem__
-    self._state[key] = value
-    ~~~~~~~~~~~^^^^^
-File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\.venv\Lib\site-packages\streamlit\runtime\state\session_state.py", line 800, in __setitem__
-    raise StreamlitAPIException(
-    ...<2 lines>...
+File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\ui\streamlit_app.py", line 106, in <module>
+    render_stock_detail(
+    ~~~~~~~~~~~~~~~~~~~^
+        profile_name=standard_profile,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        symbol=selected_symbol,
+        ^^^^^^^^^^^^^^^^^^^^^^^
+        decision_renderer=lambda: render_stock_decision_summary(selected_symbol, profile),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\ui\components\stock_detail_view.py", line 59, in render
+    .load(
+     ~~~~^
+        profile_name=profile_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        symbol=symbol
+        ^^^^^^^^^^^^^
+    )
+    ^
+File "D:\Users\Michael\Dokumente\16_AppDev\stockmind-platform\src\stockmind\application\dashboard\use_cases\stock_detail_dashboard_use_case.py", line 53, in load
+    return StockDetailDashboardResult(
+        symbol=stock.symbol,
+    ...<37 lines>...
+        period_negative_rate=stats.negative_rate,
     )
