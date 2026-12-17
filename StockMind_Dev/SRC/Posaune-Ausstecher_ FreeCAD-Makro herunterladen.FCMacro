@@ -1,0 +1,70 @@
+# FreeCAD macro: creates a trombone-shaped cutter and embossing ribs, exports STEP.
+# Run in FreeCAD via Macro > Macros > Execute.
+import FreeCAD as App
+import Part
+import os
+
+DOC = App.newDocument('Posaune_Plaetzchenausstecher')
+V = App.Vector
+
+def polygon(points, z=0):
+    p = [V(float(x), float(y), z) for x,y in points]
+    return Part.makePolygon(p + [p[0]])
+
+def prism(points, height, z=0):
+    return Part.Face(polygon(points,z)).extrude(V(0,0,height))
+
+def segment(a,b,width,height,z=0):
+    dx,dy=b[0]-a[0],b[1]-a[1]
+    length=(dx*dx+dy*dy)**0.5
+    nx,ny=-dy/length*width/2,dx/length*width/2
+    return prism([(a[0]+nx,a[1]+ny),(b[0]+nx,b[1]+ny),
+                  (b[0]-nx,b[1]-ny),(a[0]-nx,a[1]-ny)],height,z)
+
+# Simplified continuous silhouette: slide at left, bell at right.
+outline = [
+ (8,10),(8,4),(13,1),(64,1),(69,5),(69,13),
+ (73,15),(78,15),(82,19),(88,21),(95,17),(105,12),
+ (110,12),(110,37),(105,37),(95,32),(88,28),
+ (82,30),(76,34),(70,34),(66,31),(66,26),
+ (23,26),(23,30),(17,30),(17,23),(62,23),
+ (62,19),(16,19),(13,16),(13,10)
+]
+# The solid outline serves as the boundary for a narrow wall.
+outer_wire=polygon(outline)
+# Offset inward. Use OpenCascade's 2D offset algorithm.
+inner_wire=outer_wire.makeOffset2D(-0.9,0,False,False,True)
+outer_face=Part.Face(outer_wire)
+inner_face=Part.Face(inner_wire)
+wall_face=outer_face.cut(inner_face)
+wall=wall_face.extrude(V(0,0,15))
+# Grip lip at top, 2 mm high, widened towards exterior.
+wide_wire=outer_wire.makeOffset2D(1.6,0,False,False,True)
+wide_face=Part.Face(wide_wire)
+lip_face=wide_face.cut(inner_face)
+lip=lip_face.extrude(V(0,0,2))
+lip.translate(V(0,0,13))
+shape=wall.fuse(lip)
+# Raised internal embossing ribs extend from the press side, but stop 2.5 mm
+# short of the cutting edge. Their contact edges mark rather than cut dough.
+lines=[
+ ((19,22),(62,22)), # upper tube
+ ((17,6),(63,6)),   # slide return
+ ((63,6),(63,16)),  # slide end
+ ((72,19),(87,24)), # bell transition
+ ((87,24),(103,24)),# bell axis
+ ((21,22),(21,28)), # mouthpiece stem
+]
+for a,b in lines:
+    rib=segment(a,b,1.1,12.5)
+    shape=shape.fuse(rib)
+shape=shape.removeSplitter()
+obj=DOC.addObject('PartDesign::Feature','Posaune_Ausstecher')
+obj.Label='Posaune Ausstecher mit Praegung'
+obj.Shape=shape
+DOC.recompute()
+output=os.path.join(os.path.expanduser('~'),'Posaune_Ausstecher.stp')
+Part.export([obj],output)
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+App.Console.PrintMessage('STEP exported to: '+output+'\n')
