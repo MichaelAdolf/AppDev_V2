@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from components.daily_report_cards import action_card, money, percent, stock_card
 from components.stockmind_theme import COLORS
+from components.opportunity_selection_view import render_detail as render_opportunity_detail
 from stockmind.application.dashboard.use_cases.daily_report_dashboard_use_case import DailyReportDashboardUseCase
 
 
@@ -136,6 +137,7 @@ def render(profile_name: str):
         st.markdown('<div class="sm-section">Watchlist Opportunity Map</div>', unsafe_allow_html=True)
         st.caption("Größe: Opportunity Score · Farbe: aktuelle Entry-Entscheidung")
         _watchlist_map(report.watchlist_stocks)
+        render_opportunity_detail(report.watchlist_stocks)
     with col2:
         st.markdown('<div class="sm-section">Portfolio Map</div>', unsafe_allow_html=True)
         st.caption("Größe: Marktwert · Farbe: unrealisierter P/L · Text: Exit-Status")

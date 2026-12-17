@@ -3,6 +3,8 @@ import streamlit as st
 from components.decision_ui import label,render_card
 from stockmind.application.dashboard.use_cases.watchlist_dashboard_use_case import WatchlistDashboardUseCase
 from stockmind.application.dashboard.use_cases.alerts_dashboard_use_case import AlertsDashboardUseCase
+from stockmind.application.dashboard.use_cases.watchlist_profile_matrix_use_case import WatchlistProfileMatrixUseCase
+from components.opportunity_selection_view import request_stock
 
 def render_alert(alert):
  message=f'**{alert.title}: {alert.symbol}**  {alert.message}  Profil: `{alert.profile_name}` | Auslöser: {alert.reason}'
@@ -18,8 +20,23 @@ def render(profile_name):
   st.subheader('Heute Einstieg prüfen')
   for item in buys[:5]:
    render_card('ENTRY_SIGNAL',f'{item.company_name} ({item.symbol})',[('Score',f'{item.opportunity_score:.1f}'),('Confidence',f'{item.confidence:.1%}'),('Hist. Evidenz',f'{item.historical_success_rate:.1%}'),('Risiko',item.risk_level)],f'Profil: {profile_name.title()}')
- st.subheader('Gesamte Watchlist')
- st.dataframe(pd.DataFrame([{'Entry-Status':x.entry_status,'Symbol':x.symbol,'Unternehmen':x.company_name,'Profil':profile_name.title(),'Opportunity Score':round(x.opportunity_score,1),'Confidence %':round(x.confidence*100,1),'Hist. Evidenz %':round(x.historical_success_rate*100,1),'Risiko':x.risk_level,'Einordnung':x.entry_reason,'Individual':x.fitted_entry_status if x.fitted_active else '⚪ Nicht aktiv'} for x in results]),width='stretch',hide_index=True)
+ st.subheader('Gesamte Watchlist · Profilentscheidungen')
+ mode=st.radio('Ansicht',['Kompakt','Erweitert'],horizontal=True,key='ui13_watchlist_mode')
+ sort=st.selectbox('Sortierung',['Unternehmen A–Z','Opportunity Score','Confidence','Hist. Evidenz','Entry-Status','Risiko'],key='ui13_watchlist_sort')
+ rows=WatchlistProfileMatrixUseCase().load(profile_name)
+ if rows:
+  df=pd.DataFrame(rows)
+  column={'Unternehmen A–Z':'Unternehmen','Opportunity Score':'Opportunity Score','Confidence':'Confidence %','Hist. Evidenz':'Hist. Evidenz %','Entry-Status':'Entry-Status','Risiko':'Risiko'}[sort]
+  df=df.sort_values(column,ascending=sort in ('Unternehmen A–Z','Risiko'),na_position='last',kind='stable')
+  cols=['Unternehmen','Symbol','Conservative','Balanced','Aggressive','Individual','Opportunity Score','Confidence %']
+  if mode=='Erweitert':cols+=['Hist. Evidenz %','Risiko','Entry-Status']
+  st.dataframe(df[cols],hide_index=True,width='stretch')
+  symbols=df['Symbol'].tolist()
+  symbol=st.selectbox('Aktie für Detailanalyse',symbols,key='ui13_watchlist_symbol')
+  if st.button('🔎 Für Aktienanalyse übernehmen',key='ui13_watchlist_open'):
+   request_stock(symbol)
+   st.success('Aktie vorgemerkt. Bitte oben den Tab Aktienanalyse öffnen.')
+ else:st.info('Keine aktiven Watchlist-Einträge vorhanden.')
  st.divider();st.subheader('Alerts');alerts=AlertsDashboardUseCase().load(profile_name)
  if alerts:
   for alert in alerts[:10]:render_alert(alert)
