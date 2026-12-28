@@ -1,0 +1,38 @@
+name: "StockMind"
+description: >-
+  Local stock decision-support platform with EUR-normalized market data,
+  watchlist screening, Individual strategies, portfolio tracking,
+  Exit Intelligence and daily action briefings.
+version: "3.2.0"
+slug: "stockmind"
+url: "https://github.com/REPLACE_WITH_YOUR_ACCOUNT/stockmind-platform"
+stage: stable
+init: false
+startup: services
+boot: auto
+arch:
+  - aarch64
+ports:
+  8000/tcp: 8000
+  8501/tcp: 8501
+ports_description:
+  8000/tcp: "StockMind REST API"
+  8501/tcp: "StockMind Streamlit Dashboard"
+webui: "http://[HOST]:[PORT:8501]"
+map:
+  - type: share
+    read_only: false
+options:
+  smtp_host: "smtp.web.de"
+  smtp_port: 587
+  smtp_user: "mymichael.adolf@web.de"
+  smtp_pass: "BEFGGEBK656QYY4V7QVY"
+  smtp_to: "mymichael.adolf@web.de"
+  smtp_from: "mymichael.adolf@web.de"
+schema:
+  smtp_host: str
+  smtp_port: int
+  smtp_user: str
+  smtp_pass: password
+  smtp_to: str
+  smtp_from: str
